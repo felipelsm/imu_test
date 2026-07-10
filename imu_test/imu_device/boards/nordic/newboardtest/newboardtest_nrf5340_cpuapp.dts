@@ -1,0 +1,68 @@
+/*
+ * Copyright (c) 2020 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <nordic/nrf5340_cpuapp_qkaa.dtsi>
+#include "nrf5340_cpuapp_common.dtsi"
+
+/ {
+	model = "Nordic NRF5340 DK NRF5340 Application";
+	compatible = "nordic,newboardtest-nrf5340-cpuapp";
+
+	chosen {
+		zephyr,sram = &sram0_image;
+		zephyr,flash = &flash0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,sram-secure-partition = &sram0_s;
+		zephyr,sram-non-secure-partition = &sram0_ns;
+	};
+
+};
+
+/ {
+    bno086_gpio {
+        compatible = "gpio-keys";
+        bootn: bootn {
+        	gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+        	label = "Bootloader mode select";
+        };
+        resetn: resetn {
+        	gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
+        	label = "Active low reset";
+        };
+        intn: intn {
+        	gpios = <&gpio1 14 GPIO_ACTIVE_LOW>;
+        	label = "interrupt to host device";
+    	};
+    	clksel0: clksel0 {
+    		gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+    		label = "clock select 0";
+    		};
+	    cs: cs {
+	    	gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;
+	    	label = "chip select";
+	    };
+
+    };
+};
+
+
+&i2c1 {
+	compatible = "nordic,nrf-twim";
+	status = "okay";
+	pinctrl-0 = <&i2c1_default>;
+	pinctrl-1 = <&i2c1_sleep>;
+	pinctrl-names = "default", "sleep";
+	bno086: bno086@4b {
+		compatible = "vnd,i2c-device";
+		reg = <0x4b>;
+
+};
+};
+
+
+
+

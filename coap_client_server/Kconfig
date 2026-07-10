@@ -1,0 +1,19 @@
+#
+# Copyright (c) 2024
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+mainmenu "CoAP Client Server Configuration"
+
+config DEVICE_ID
+	int "Device ID for static IP address"
+	range 1 255
+	default 1
+	help
+	  Set the device ID to assign a unique static IPv6 address.
+	  Device 1: fd46:85df:88c3:2f3a::1
+	  Device 2: fd46:85df:88c3:2f3a::2
+	  Device 3: fd46:85df:88c3:2f3a::3
+	  etc.
+
+source "Kconfig.zephyr"

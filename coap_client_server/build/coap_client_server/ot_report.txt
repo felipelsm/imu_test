@@ -1,0 +1,11 @@
+################### OPENTHREAD REPORT ###################
++ Target device: nrf5340
++ Thread version: v1.4
++ OpenThread library feature set: Custom
++ Thread device type: Unknown
++ OpenThread library has been built from sources
++ OpenThread NCS revision: ncs-thread-reference-20250402
++ OpenThread NCS SHA: 0e2666713
++ NCS revision: v3.1.1
++ NCS SHA: e2a97fe257
+###################        END        ###################

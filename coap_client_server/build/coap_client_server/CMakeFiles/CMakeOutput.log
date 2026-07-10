@@ -1,0 +1,728 @@
+The target system is: Generic - 4.1.99 - arm
+The host system is: Linux - 6.18.37 - x86_64
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: /home/felipelsm/ncs/toolchains/b2ecd2435d/opt/zephyr-sdk/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc 
+Build flags: 
+Id flags: -c 
+
+The output was:
+0
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.o"
+
+The C compiler identification is GNU, found in "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/3.21.0/CompilerIdC/CMakeCCompilerId.o"
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: /home/felipelsm/ncs/toolchains/b2ecd2435d/opt/zephyr-sdk/arm-zephyr-eabi/bin/arm-zephyr-eabi-g++ 
+Build flags: 
+Id flags: -c 
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.o"
+
+The CXX compiler identification is GNU, found in "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/3.21.0/CompilerIdCXX/CMakeCXXCompilerId.o"
+
+Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+arm-zephyr-eabi-gcc (Zephyr SDK 0.17.0) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_e2b7d && [1/2] Building C object CMakeFiles/cmTC_e2b7d.dir/src.c.obj
+[2/2] Linking C executable cmTC_e2b7d
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wall_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_b204e && [1/2] Building CXX object CMakeFiles/cmTC_b204e.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_b204e
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wall_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_5aa5a && [1/2] Building C object CMakeFiles/cmTC_5aa5a.dir/src.c.obj
+[2/2] Linking C executable cmTC_5aa5a
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wformat__Wformat_security_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_5d55c && [1/2] Building CXX object CMakeFiles/cmTC_5d55c.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_5d55c
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wformat__Wformat_security_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_2f608 && [1/2] Building C object CMakeFiles/cmTC_2f608.dir/src.c.obj
+[2/2] Linking C executable cmTC_2f608
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wformat__Wformat_zero_length_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_3da89 && [1/2] Building CXX object CMakeFiles/cmTC_3da89.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_3da89
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wformat__Wformat_zero_length_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_bbfa3 && [1/2] Building C object CMakeFiles/cmTC_bbfa3.dir/src.c.obj
+[2/2] Linking C executable cmTC_bbfa3
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wdouble_promotion_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_9cc9f && [1/2] Building CXX object CMakeFiles/cmTC_9cc9f.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_9cc9f
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wdouble_promotion_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_4bba0 && [1/2] Building C object CMakeFiles/cmTC_4bba0.dir/src.c.obj
+[2/2] Linking C executable cmTC_4bba0
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_Wpointer_sign_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_4e1cd && [1/2] Building C object CMakeFiles/cmTC_4e1cd.dir/src.c.obj
+[2/2] Linking C executable cmTC_4e1cd
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wpointer_arith_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_56be0 && [1/2] Building CXX object CMakeFiles/cmTC_56be0.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_56be0
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wpointer_arith_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_8720e && [1/2] Building C object CMakeFiles/cmTC_8720e.dir/src.c.obj
+[2/2] Linking C executable cmTC_8720e
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wexpansion_to_defined_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_9c14c && [1/2] Building CXX object CMakeFiles/cmTC_9c14c.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_9c14c
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wexpansion_to_defined_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_c2917 && [1/2] Building C object CMakeFiles/cmTC_c2917.dir/src.c.obj
+[2/2] Linking C executable cmTC_c2917
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wlogical_op_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_ed144 && [1/2] Building CXX object CMakeFiles/cmTC_ed144.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_ed144
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wlogical_op_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_57d11 && [1/2] Building C object CMakeFiles/cmTC_57d11.dir/src.c.obj
+[2/2] Linking C executable cmTC_57d11
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wmissing_field_initializers_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_83c49 && [1/2] Building CXX object CMakeFiles/cmTC_83c49.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_83c49
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wmissing_field_initializers_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_3aacd && [1/2] Building C object CMakeFiles/cmTC_3aacd.dir/src.c.obj
+[2/2] Linking C executable cmTC_3aacd
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wpacked_bitfield_compat_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_650f2 && [1/2] Building CXX object CMakeFiles/cmTC_650f2.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_650f2
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wpacked_bitfield_compat_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_061a9 && [1/2] Building C object CMakeFiles/cmTC_061a9.dir/src.c.obj
+[2/2] Linking C executable cmTC_061a9
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wvla_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_456f3 && [1/2] Building CXX object CMakeFiles/cmTC_456f3.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_456f3
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wvla_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_011e1 && [1/2] Building C object CMakeFiles/cmTC_011e1.dir/src.c.obj
+[2/2] Linking C executable cmTC_011e1
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_Wunused_but_set_variable_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_8ca7d && [1/2] Building CXX object CMakeFiles/cmTC_8ca7d.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_8ca7d
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_Wunused_but_set_variable_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_79dcd && [1/2] Building C object CMakeFiles/cmTC_79dcd.dir/src.c.obj
+[2/2] Linking C executable cmTC_79dcd
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_Werror_implicit_int_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_85563 && [1/2] Building C object CMakeFiles/cmTC_85563.dir/src.c.obj
+[2/2] Linking C executable cmTC_85563
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fno_printf_return_value_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_f063e && [1/2] Building CXX object CMakeFiles/cmTC_f063e.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_f063e
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fno_printf_return_value_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_a1d80 && [1/2] Building C object CMakeFiles/cmTC_a1d80.dir/src.c.obj
+[2/2] Linking C executable cmTC_a1d80
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_mstack_protector_guard_global_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_a8343 && [1/2] Building CXX object CMakeFiles/cmTC_a8343.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_a8343
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_mstack_protector_guard_global_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_e011d && [1/2] Building C object CMakeFiles/cmTC_e011d.dir/src.c.obj
+[2/2] Linking C executable cmTC_e011d
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fsanitize_undefined_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_06487 && [1/2] Building CXX object CMakeFiles/cmTC_06487.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_06487
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fsanitize_undefined_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_11281 && [1/2] Building C object CMakeFiles/cmTC_11281.dir/src.c.obj
+[2/2] Linking C executable cmTC_11281
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fsanitize_undefined_trap_on_error_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_58736 && [1/2] Building CXX object CMakeFiles/cmTC_58736.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_58736
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fsanitize_undefined_trap_on_error_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_c08ae && [1/2] Building C object CMakeFiles/cmTC_c08ae.dir/src.c.obj
+[2/2] Linking C executable cmTC_c08ae
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fno_freestanding_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_69057 && [1/2] Building CXX object CMakeFiles/cmTC_69057.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_69057
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fno_freestanding_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_148d5 && [1/2] Building C object CMakeFiles/cmTC_148d5.dir/src.c.obj
+[2/2] Linking C executable cmTC_148d5
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_ffreestanding_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_a259f && [1/2] Building CXX object CMakeFiles/cmTC_a259f.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_a259f
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_ffreestanding_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_6980a && [1/2] Building C object CMakeFiles/cmTC_6980a.dir/src.c.obj
+[2/2] Linking C executable cmTC_6980a
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_gdwarf_4_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_a8f69 && [1/2] Building CXX object CMakeFiles/cmTC_a8f69.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_a8f69
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_gdwarf_4_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_e5cb6 && [1/2] Building C object CMakeFiles/cmTC_e5cb6.dir/src.c.obj
+[2/2] Linking C executable cmTC_e5cb6
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fdiagnostics_color_always_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_f9b10 && [1/2] Building CXX object CMakeFiles/cmTC_f9b10.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_f9b10
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fdiagnostics_color_always_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_b9d02 && [1/2] Building C object CMakeFiles/cmTC_b9d02.dir/src.c.obj
+[2/2] Linking C executable cmTC_b9d02
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___gc_sections succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_dd7a8 && [1/2] Building C object CMakeFiles/cmTC_dd7a8.dir/src.c.obj
+[2/2] Linking C executable cmTC_dd7a8
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___build_id_none succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_d5612 && [1/2] Building C object CMakeFiles/cmTC_d5612.dir/src.c.obj
+[2/2] Linking C executable cmTC_d5612
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__nostdlib succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_05f2e && [1/2] Building C object CMakeFiles/cmTC_05f2e.dir/src.c.obj
+[2/2] Linking C executable cmTC_05f2e
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__static succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_b08a0 && [1/2] Building C object CMakeFiles/cmTC_b08a0.dir/src.c.obj
+[2/2] Linking C executable cmTC_b08a0
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl__X succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_0ebbb && [1/2] Building C object CMakeFiles/cmTC_0ebbb.dir/src.c.obj
+[2/2] Linking C executable cmTC_0ebbb
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl__N succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_b1a88 && [1/2] Building C object CMakeFiles/cmTC_b1a88.dir/src.c.obj
+[2/2] Linking C executable cmTC_b1a88
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___orphan_handling_warn succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_d684b && [1/2] Building C object CMakeFiles/cmTC_d684b.dir/src.c.obj
+[2/2] Linking C executable cmTC_d684b
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___orphan_handling_error succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_58dae && [1/2] Building C object CMakeFiles/cmTC_58dae.dir/src.c.obj
+[2/2] Linking C executable cmTC_58dae
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___print_memory_usage succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_3c9ac && [1/2] Building C object CMakeFiles/cmTC_3c9ac.dir/src.c.obj
+[2/2] Linking C executable cmTC_3c9ac
+Memory region         Used Size  Region Size  %age Used
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__fsanitize_undefined succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_f8e26 && [1/2] Building C object CMakeFiles/cmTC_f8e26.dir/src.c.obj
+[2/2] Linking C executable cmTC_f8e26
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__fsanitize_undefined_trap_on_error succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_dfd26 && [1/2] Building C object CMakeFiles/cmTC_dfd26.dir/src.c.obj
+[2/2] Linking C executable cmTC_dfd26
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___no_relax succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_f224f && [1/2] Building C object CMakeFiles/cmTC_f224f.dir/src.c.obj
+[2/2] Linking C executable cmTC_f224f
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___sort_common_descending succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_37530 && [1/2] Building C object CMakeFiles/cmTC_37530.dir/src.c.obj
+[2/2] Linking C executable cmTC_37530
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__Wl___sort_section_alignment succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_e1ca4 && [1/2] Building C object CMakeFiles/cmTC_e1ca4.dir/src.c.obj
+[2/2] Linking C executable cmTC_e1ca4
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__pg succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_55f82 && [1/2] Building C object CMakeFiles/cmTC_55f82.dir/src.c.obj
+[2/2] Linking C executable cmTC_55f82
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd__mcpu_cortex_m33__mthumb__mabi_aapcs__mfpu_fpv5_sp_d16__mfloat_abi_hard__mfp16_format_ieee__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_ab628 && [1/2] Building C object CMakeFiles/cmTC_ab628.dir/src.c.obj
+[2/2] Linking C executable cmTC_ab628
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C SOURCE FILE Test check_fno_asynchronous_unwind_tables_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_94348 && [1/2] Building C object CMakeFiles/cmTC_94348.dir/src.c.obj
+[2/2] Linking C executable cmTC_94348
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fno_asynchronous_unwind_tables_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_ada59 && [1/2] Building CXX object CMakeFiles/cmTC_ada59.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_ada59
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fno_reorder_functions_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_95111 && [1/2] Building C object CMakeFiles/cmTC_95111.dir/src.c.obj
+[2/2] Linking C executable cmTC_95111
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fno_reorder_functions_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_14882 && [1/2] Building CXX object CMakeFiles/cmTC_14882.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_14882
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check__param_min_pagesize_0_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_b5a48 && [1/2] Building C object CMakeFiles/cmTC_b5a48.dir/src.c.obj
+[2/2] Linking C executable cmTC_b5a48
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check__param_min_pagesize_0_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_623f6 && [1/2] Building CXX object CMakeFiles/cmTC_623f6.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_623f6
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fno_defer_pop_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_298b0 && [1/2] Building C object CMakeFiles/cmTC_298b0.dir/src.c.obj
+[2/2] Linking C executable cmTC_298b0
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fno_defer_pop_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_70674 && [1/2] Building CXX object CMakeFiles/cmTC_70674.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_70674
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fmacro_prefix_map__home_felipelsm_Projects_Flavin_Neuromachines_coap_firmware_coap_client_server_CMAKE_SOURCE_DIR_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_fdcb1 && [1/2] Building C object CMakeFiles/cmTC_fdcb1.dir/src.c.obj
+[2/2] Linking C executable cmTC_fdcb1
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fmacro_prefix_map__home_felipelsm_Projects_Flavin_Neuromachines_coap_firmware_coap_client_server_CMAKE_SOURCE_DIR_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_d8306 && [1/2] Building CXX object CMakeFiles/cmTC_d8306.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_d8306
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fmacro_prefix_map__home_felipelsm_ncs_v3_1_1_zephyr_ZEPHYR_BASE_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_e85e8 && [1/2] Building C object CMakeFiles/cmTC_e85e8.dir/src.c.obj
+[2/2] Linking C executable cmTC_e85e8
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fmacro_prefix_map__home_felipelsm_ncs_v3_1_1_zephyr_ZEPHYR_BASE_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_afca1 && [1/2] Building CXX object CMakeFiles/cmTC_afca1.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_afca1
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fmacro_prefix_map__home_felipelsm_ncs_v3_1_1_WEST_TOPDIR_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_ef484 && [1/2] Building C object CMakeFiles/cmTC_ef484.dir/src.c.obj
+[2/2] Linking C executable cmTC_ef484
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fmacro_prefix_map__home_felipelsm_ncs_v3_1_1_WEST_TOPDIR_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_ac680 && [1/2] Building CXX object CMakeFiles/cmTC_ac680.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_ac680
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_ffunction_sections_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_dbb80 && [1/2] Building C object CMakeFiles/cmTC_dbb80.dir/src.c.obj
+[2/2] Linking C executable cmTC_dbb80
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_ffunction_sections_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_75527 && [1/2] Building CXX object CMakeFiles/cmTC_75527.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_75527
+
+
+Source file was:
+int main() { return 0; }
+Performing C SOURCE FILE Test check_fdata_sections_C__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_bbd14 && [1/2] Building C object CMakeFiles/cmTC_bbd14.dir/src.c.obj
+[2/2] Linking C executable cmTC_bbd14
+
+
+Source file was:
+int main(void) { return 0; }
+Performing C++ SOURCE FILE Test check_fdata_sections_CXX__nostartfiles__nostdlib__isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include___isystem___home_felipelsm_ncs_toolchains_b2ecd2435d_opt_zephyr_sdk_arm_zephyr_eabi_bin____lib_gcc_arm_zephyr_eabi_12_2_0_include_fixed___Wl___unresolved_symbols_ignore_in_object_files__Wl___entry_0__fuse_ld_bfd succeeded with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_b540e && [1/2] Building CXX object CMakeFiles/cmTC_b540e.dir/src.cxx.obj
+[2/2] Linking CXX executable cmTC_b540e
+
+
+Source file was:
+int main() { return 0; }
+Determining if files stdatomic.h exist passed with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_0450e && [1/2] Building C object CMakeFiles/cmTC_0450e.dir/HAVE_STDATOMIC_H.c.obj
+[2/2] Linking C executable cmTC_0450e
+arm-zephyr-eabi-gcc: warning: CMakeFiles/cmTC_0450e.dir/HAVE_STDATOMIC_H.c.obj: linker input file unused because linking not done
+
+
+
+Determining if files fcntl.h exist passed with the following output:
+Change Dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/ninja cmTC_c5666 && [1/2] Building C object CMakeFiles/cmTC_c5666.dir/HAVE_FCNTL_H.c.obj
+[2/2] Linking C executable cmTC_c5666
+arm-zephyr-eabi-gcc: warning: CMakeFiles/cmTC_c5666.dir/HAVE_FCNTL_H.c.obj: linker input file unused because linking not done
+
+
+

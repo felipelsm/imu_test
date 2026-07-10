@@ -1,0 +1,22 @@
+cmake:
+  board:
+    name: 'nrf5340dk'
+    path:
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/boards/nordic/nrf5340dk'
+    qualifiers: 'nrf5340/cpuapp'
+    revision: ''
+  images:
+   - name: 'coap_client_server'
+     source-dir: '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server'
+     type: 'MAIN'
+  kconfig:
+    files:
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/empty.conf'
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/empty.conf'
+    user-files:
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/empty.conf'
+version: '0.1.0'
+west:
+  command: '/home/felipelsm/ncs/toolchains/b2ecd2435d/usr/local/bin/west build -p -b nrf5340dk/nrf5340/cpuapp'
+  topdir: '/home/felipelsm/ncs/v3.1.1'
+  version: '1.4.0'

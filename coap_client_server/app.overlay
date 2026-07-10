@@ -1,0 +1,47 @@
+/* Devicetree overlay for VL53L0X sensor */
+
+// &i2c1 {
+//     status = "okay";
+
+//     vl53l0x@29 {
+//         compatible = "st,vl53l0x";
+//         reg = <0x29>;
+//         label = "VL53L0X";
+//         status = "okay";
+//     };
+// };
+
+/* Devicetree overlay for newboardtest: motor-driver pins + I2C /
+
+/ {
+  / Dedicated motor-driver control pins.
+
+On newboardtest these pins drive the motor, NOT LEDs. They live in their
+own node so the DK LED library (dk_leds_init) never configures or drives
+them — previously it forced ENABLE (P0.02) LOW after boot, disabling the
+driver. motor_control.c configures these as outputs itself. */
+motor: motor {
+  compatible = "gpio-keys";
+  motor_enable: motor_enable {
+    gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;  /* P0.02 - driver enable /
+    label = "motor enable";
+  };
+  motor_drive: motor_drive {
+    gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;  / P0.04 - drive/direction /
+    label = "motor drive";
+  };
+  motor_mode: motor_mode {
+    gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;  / P0.03 - mode select (no float) */
+    label = "motor mode";};};
+};
+
+/* Disable the DK LED nodes that collide with the motor pins. With these gone the
+
+DK LED library manages no LEDs and leaves P0.02/P0.04/P0.03 to the motor. */
+/delete-node/ &led0;
+/delete-node/ &led2;
+/delete-node/ &led3;
+
+&i2c1 {
+  status = "okay";
+};

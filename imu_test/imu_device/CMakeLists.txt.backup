@@ -1,0 +1,23 @@
+#
+# Copyright (c) 2020 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+# This is typically what I use for CMAKE
+cmake_minimum_required(VERSION 3.20.0)
+# list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR}) # We will use this when we create our own board
+
+add_definitions("-Wfatal-errors")
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(ot-imu)
+
+# find all c source files in the lib directory
+file(GLOB_RECURSE SH2_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/lib/*.c)
+
+# Include all header files from lib/
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib)
+include_directories(AFTER include)
+FILE(GLOB app_sources src/*.c)
+target_sources(app PRIVATE ${app_sources})
+target_sources(app PRIVATE src/main.c ${SH2_SOURCES})

@@ -1,0 +1,132 @@
+#
+# Copyright (c) 2020 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+# Let's set up a shell here so we can play with the code more interactively
+CONFIG_UART_CONSOLE=n
+CONFIG_LOG_BACKEND_UART=n
+CONFIG_RTT_CONSOLE=y
+CONFIG_USE_SEGGER_RTT=y
+CONFIG_SHELL_BACKEND_RTT=y
+CONFIG_SHELL_LOG_BACKEND=y
+CONFIG_GETOPT=y
+CONFIG_SHELL_GETOPT=y
+CONFIG_SHELL=y
+CONFIG_SHELL_STACK_SIZE=4096
+CONFIG_SHELL_METAKEYS=y
+CONFIG_BOOT_BANNER=n
+CONFIG_CONSOLE=y
+CONFIG_PRINTK=y
+CONFIG_LOG=y
+
+# Do we need this to use OT shell options?
+CONFIG_SHELL_ARGC_MAX=26
+CONFIG_SHELL_CMD_BUFF_SIZE=416
+
+# Network shell options (will allow us to use OT related command line functions through the RTT terminal) 
+CONFIG_OPENTHREAD_SHELL=y
+
+# Will let us do stuff with GPIOs through the shell
+#CONFIG_GPIO_SHELL=y # Probably useful, but not necessary for now
+
+# ========== OpenThread Configuration ==========
+CONFIG_OPENTHREAD=y
+CONFIG_OPENTHREAD_FTD=y
+CONFIG_OPENTHREAD_COAP=y
+CONFIG_OPENTHREAD_MANUAL_START=y
+CONFIG_OPENTHREAD_NORDIC_LIBRARY_FTD=y
+
+# Network configuration - ESSENTIAL FOR OPENTHREAD
+CONFIG_NETWORKING=y
+CONFIG_NET_L2_OPENTHREAD=y
+CONFIG_NET_IPV6=y
+CONFIG_NET_CONFIG_SETTINGS=y
+CONFIG_NET_SOCKETS=y
+
+# Same network Master Key for client and server
+CONFIG_OPENTHREAD_NETWORKKEY="00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff"
+
+# Enable Floating point operations
+CONFIG_FPU=y
+
+# Enable functions specific to the dev kit (I think not necessaryf for now--we will be using our own board pretty soon anyways)
+#CONFIG_DK_LIBRARY=y
+
+# Additions for IMU
+CONFIG_USB_DEVICE_STACK=y
+CONFIG_USB_DEVICE_PRODUCT="Zephyr USB console sample"
+CONFIG_USB_DEVICE_PID=0x0004
+CONFIG_USB_DEVICE_INITIALIZE_AT_BOOT=n
+
+CONFIG_SERIAL=y
+CONFIG_CONSOLE=y
+CONFIG_UART_CONSOLE=y
+CONFIG_UART_LINE_CTRL=y
+
+CONFIG_STDOUT_CONSOLE=y
+CONFIG_UART_INTERRUPT_DRIVEN=y
+CONFIG_CONSOLE_SUBSYS=y
+CONFIG_CONSOLE_GETCHAR=y
+
+#i2c 
+CONFIG_I2C=y
+
+# Enable floating point
+CONFIG_FP_HARDABI=y
+CONFIG_FPU=y
+CONFIG_FPU_SHARING=y
+
+# chatGPT recommendations
+CONFIG_MAIN_STACK_SIZE=8192
+CONFIG_LOG_PROCESS_THREAD_STACK_SIZE=2048
+
+# LittleFS filesystem support
+CONFIG_FILE_SYSTEM=y
+CONFIG_FILE_SYSTEM_LITTLEFS=y
+CONFIG_PM_PARTITION_SIZE_SETTINGS_STORAGE=0x8000
+
+# C Library Configuration (SAFE FOR LUA)
+# Use newlib C library for full function support (required by OpenThread)
+CONFIG_NEWLIB_LIBC=y
+
+# Keep POSIX API disabled - we don't need it!
+CONFIG_POSIX_API=n
+
+# Enable development kit library for LEDs/buttons
+CONFIG_DK_LIBRARY=y
+
+# Memory Configuration
+CONFIG_HEAP_MEM_POOL_SIZE=8192
+
+
+# Network configuration additions
+
+CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE=4096
+
+# Increase if receiving more packets
+CONFIG_NET_PKT_RX_COUNT=8
+
+# Increase if sending more packets
+CONFIG_NET_PKT_TX_COUNT=8
+
+# Default is 4; increase to give more receive headroom
+CONFIG_NET_BUF_RX_COUNT=16
+
+# Same for transmit buffers
+CONFIG_NET_BUF_TX_COUNT=16
+
+# Try 384 or 512 if you're sending larger messages
+CONFIG_NET_BUF_DATA_SIZE=512
+
+
+# --- Networking tuning ---
+CONFIG_NET_CONTEXT_NET_PKT_POOL=y  # Ensures contexts use correct buffer pool
+
+# motor 
+CONFIG_GPIO=y
+
+CONFIG_OPENTHREAD_MAX_CHILDREN=30
+CONFIG_SYS_CLOCK_TICKS_PER_SEC=1000
+CONFIG_OPENTHREAD_NUM_MESSAGE_BUFFERS=1024

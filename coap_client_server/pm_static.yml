@@ -1,0 +1,17 @@
+# Partition Manager static configuration for nRF5340
+# Defines flash partitions for application and storage
+
+app:
+  address: 0x0
+  region: flash_primary
+  size: 0xe0000
+
+settings_storage:
+  address: 0xe0000
+  region: flash_primary
+  size: 0x10000
+
+storage_partition:
+  address: 0xf0000
+  region: flash_primary
+  size: 0x10000

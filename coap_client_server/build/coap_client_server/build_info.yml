@@ -1,0 +1,56 @@
+cmake:
+  application:
+    configuration-dir: '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server'
+    source-dir: '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server'
+  board:
+    name: 'nrf5340dk'
+    path:
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/boards/nordic/nrf5340dk'
+    qualifiers: 'nrf5340/cpuapp'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/felipelsm/ncs/v3.1.1/nrf/dts/bindings'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/bindings'
+    files:
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp.dts'
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/app.overlay'
+    include-dirs:
+     - '/home/felipelsm/ncs/v3.1.1/nrf/include'
+     - '/home/felipelsm/ncs/v3.1.1/nrf/dts/common'
+     - '/home/felipelsm/ncs/v3.1.1/nrf/dts/riscv'
+     - '/home/felipelsm/ncs/v3.1.1/nrf/dts/arm'
+     - '/home/felipelsm/ncs/v3.1.1/nrf/dts'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/include'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/include/zephyr'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/common'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/vendor'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/rx'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/x86'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/xtensa'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/sparc'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/riscv'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/posix'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/arm64'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/arm'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts/arc'
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/dts'
+    user-files:
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/app.overlay'
+  kconfig:
+    files:
+     - '/home/felipelsm/ncs/v3.1.1/zephyr/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp_defconfig'
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/prj.conf'
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server/zephyr/.config.sysbuild'
+    user-files:
+     - '/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/felipelsm/ncs/toolchains/b2ecd2435d/opt/zephyr-sdk'
+  vendor-specific:
+    nordic:
+      svdfile: '/home/felipelsm/ncs/v3.1.1/modules/hal/nordic/nrfx/mdk/nrf5340_application.svd'
+  zephyr:
+    version: '4.1.99'
+    zephyr-base: '/home/felipelsm/ncs/v3.1.1/zephyr'
+version: '0.1.0'

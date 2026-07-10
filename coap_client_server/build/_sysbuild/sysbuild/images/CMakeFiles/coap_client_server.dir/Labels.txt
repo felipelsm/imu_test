@@ -1,0 +1,13 @@
+# Target labels
+ coap_client_server
+# Source files and their labels
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/CMakeFiles/coap_client_server
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/CMakeFiles/coap_client_server.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/CMakeFiles/coap_client_server-complete.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-build.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-configure.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-download.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-install.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-mkdir.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-patch.rule
+/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-update.rule

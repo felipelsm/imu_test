@@ -1,0 +1,7 @@
+default: coap_client_server
+build_dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build
+domains:
+  - name: coap_client_server
+    build_dir: /home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/coap_client_server
+flash_order:
+  - coap_client_server

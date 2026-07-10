@@ -1,0 +1,746 @@
+// Let's clean up the commented-out sections from the starting_point
+// Now, let's follow the instructions here: https://openthread.io/codelabs/openthread-apis
+// We can start at "6. API: React to device role changes" since we don;t care about the buttons and LEDs (we will interact through the shell that we set up)
+
+#include <zephyr/logging/log.h> 
+#include <zephyr/kernel.h>
+
+// For adding a custom command to the shell (see bottom)
+#include <zephyr/shell/shell.h>
+
+//From starting_point
+#include <openthread/config.h>
+#include <openthread/instance.h>
+#include <openthread/tasklet.h>
+
+//For reacting to role change
+#include <openthread/thread.h>
+#include <openthread/thread_ftd.h>
+
+// For UDP
+#include <openthread/message.h>
+#include <openthread/udp.h>
+#include <openthread/ip6.h>
+#include <zephyr/net/openthread.h>   
+
+// For setting up the thread network
+#include <openthread/dataset_ftd.h>
+
+/*
+*
+*
+* BEGINNING OF IMU
+*
+*
+*
+*/
+
+#include <stdio.h>
+#include <zephyr/drivers/gpio.h>
+#include <zephyr/sys/printk.h>
+#include <zephyr/device.h>
+#include <zephyr/drivers/pwm.h>
+#include <stdint.h>
+
+// SH2 driver
+#include <sh2.h>
+#include <euler.h>
+#include <sh2_err.h>
+#include <sh2_hal.h>
+#include <sh2_SensorValue.h>
+#include <sh2_util.h>
+#include <shtp.h>
+
+// I2C
+#include <zephyr/drivers/i2c.h>
+#include <zephyr/devicetree.h>
+#include <zephyr/logging/log.h>
+
+LOG_MODULE_REGISTER(main, LOG_LEVEL_INF); 
+
+/* node identifiers and parameters for UDP */ 
+#define BOOTN_NODE 	DT_NODELABEL(bootn) // P1.10
+#define RESETN_NODE DT_NODELABEL(resetn) // P1.12
+#define INTN_NODE 	DT_NODELABEL(intn) //P1.14
+#define CS_NODE 	DT_NODELABEL(cs) //P1.14
+
+#define I2C_MAX_BUFFER_SIZE 256
+
+#define MOTOR_ENABLE_NODE DT_NODELABEL(led0)
+#define MOTOR_DIRECTION_NODE0 DT_NODELABEL(led2)
+#define MOTOR_DIRECTION_NODE1 DT_NODELABEL(led1)
+#define MOTOR_MODE DT_NODELABEL(led3)
+
+
+
+/*
+ * A build error on this line means your board is unsupported.
+ * Ensure the "ledpower", "led0", and "led1" aliases are correctly mapped in the devicetree.
+ */
+static const struct gpio_dt_spec motor_enable = GPIO_DT_SPEC_GET(MOTOR_ENABLE_NODE, gpios);
+static const struct gpio_dt_spec motor_dir0 = GPIO_DT_SPEC_GET(MOTOR_DIRECTION_NODE0, gpios);
+static const struct gpio_dt_spec motor_dir1 = GPIO_DT_SPEC_GET(MOTOR_DIRECTION_NODE1, gpios);
+static const struct gpio_dt_spec motor_mode = GPIO_DT_SPEC_GET(MOTOR_MODE, gpios);
+
+static const struct i2c_dt_spec i2c_dev = I2C_DT_SPEC_GET(DT_NODELABEL(bno086)); //
+static const struct gpio_dt_spec clksel0 = GPIO_DT_SPEC_GET(DT_NODELABEL(clksel0), gpios); //
+
+// The following pins might be needed to work with the IMU.
+static const struct gpio_dt_spec bootn = GPIO_DT_SPEC_GET(BOOTN_NODE, gpios);
+static const struct gpio_dt_spec resetn = GPIO_DT_SPEC_GET(RESETN_NODE, gpios);
+static const struct gpio_dt_spec intn = GPIO_DT_SPEC_GET(INTN_NODE, gpios);
+static const struct gpio_dt_spec cs = GPIO_DT_SPEC_GET(CS_NODE, gpios);
+
+
+// Function prototypes
+static int i2chal_open(sh2_Hal_t *self);
+static void i2chal_close(sh2_Hal_t *self);
+static int i2chal_write(sh2_Hal_t *self, uint8_t *pBuffer, unsigned len);
+static int i2chal_read(sh2_Hal_t *self, uint8_t *pBuffer, unsigned len, uint32_t *t_us);
+
+float q_to_yaw(float r, float i, float j, float k);
+float q_to_pitch(float r, float i, float j, float k);
+float q_to_roll(float r, float i, float j, float k);
+void q_to_ypr(float r, float i, float j, float k, float *pYaw, float *pPitch, float *pRoll);
+
+static struct k_timer led_timer;
+
+
+void led_timer_handler(struct k_timer *timer_id)
+{
+    gpio_pin_set_dt(&motor_dir1, 1);
+    LOG_INF("LED OFF (timeout)");
+}
+
+static int i2chal_open(sh2_Hal_t *self) {
+
+	static uint8_t softreset_pkt[] = {5, 0, 1, 0, 1};
+	bool success = false;
+	if (i2c_is_ready_dt(&i2c_dev)){
+
+	}
+
+
+for (uint8_t attempts = 0; attempts < 5; attempts++) {
+    printk("i2chal_open write attempt %d.\n", attempts);
+    int ret = i2c_write_dt(&i2c_dev, softreset_pkt, 5);
+    
+    if (!ret) {
+        success = true;
+        break;
+    } else {
+        printk("i2c_write_dt failed with error code %d on attempt %d\n", ret, attempts);
+    }
+}
+
+	if (!success) return -1;
+	k_sleep(K_MSEC(300));
+	
+
+	return 0;
+}
+
+static void i2chal_close(sh2_Hal_t *self) { 
+    // Nothing to do, as Zephyr handles I2C cleanup automatically
+}
+
+static int i2chal_read(sh2_Hal_t *self, uint8_t *pBuffer, unsigned len, uint32_t *t_us) {
+  //printk("i2chal_read enter.\n");
+
+  uint8_t header[4];
+  if (i2c_read_dt(&i2c_dev, header, 4)) {
+    return 0;
+  }
+
+  // Determine amount to read
+  uint16_t packet_size = (uint16_t)header[0] | (uint16_t)header[1] << 8;
+  // Unset the "continue" bit
+  packet_size &= ~0x8000;
+
+  size_t i2c_buffer_max = I2C_MAX_BUFFER_SIZE;
+
+  if (packet_size > len) {
+    // packet wouldn't fit in our buffer
+    return 0;
+  }
+  // the number of non-header bytes to read
+  uint16_t cargo_remaining = packet_size;
+  static uint8_t i2c_buffer[I2C_MAX_BUFFER_SIZE];
+  uint16_t read_size;
+  uint16_t cargo_read_amount = 0;
+  bool first_read = true;
+
+  while (cargo_remaining > 0) {
+    if (first_read) {
+      read_size = MIN(i2c_buffer_max, (size_t)cargo_remaining);
+    } else {
+      read_size = MIN(i2c_buffer_max, (size_t)cargo_remaining + 4);
+    }
+
+    if (i2c_read_dt(&i2c_dev, i2c_buffer, read_size)) {
+      return 0;
+    }
+
+    if (first_read) {
+      // The first time we're saving the "original" header, so include it in the
+      // cargo count
+      cargo_read_amount = read_size;
+      memcpy(pBuffer, i2c_buffer, cargo_read_amount);
+      first_read = false;
+    } else {
+      cargo_read_amount = read_size - 4;
+      memcpy(pBuffer, i2c_buffer + 4, cargo_read_amount);
+    }
+    // advance our pointer by the amount of cargo read
+    pBuffer += cargo_read_amount;
+    // mark the cargo as received
+    cargo_remaining -= cargo_read_amount;
+  }
+  //printk("i2chal_read exit.\n");
+  return packet_size;
+}
+static int i2chal_write(sh2_Hal_t *self, uint8_t *pBuffer, unsigned len) {
+  //printk("i2chal_write enter.\n");
+  size_t i2c_buffer_max = I2C_MAX_BUFFER_SIZE;
+
+  //printk("Write packet size I2C: %d. max buffer size: %d\n", len, i2c_buffer_max);
+
+  uint16_t write_size = MIN(i2c_buffer_max, len);
+  if (i2c_write_dt(&i2c_dev, pBuffer, write_size)) {
+    return 0;
+  }
+
+  return write_size;
+}
+
+static uint32_t hal_getTimeUs(sh2_Hal_t *self) {
+  int64_t t = k_uptime_get() * 1000;
+  //printk("hal_getTimeUs %llu", t);
+  return (uint32_t)t;
+
+}
+
+sh2_Hal_t _HAL = {.open = i2chal_open,
+                  .close = i2chal_close,
+                  .read = i2chal_read,
+                  .write = i2chal_write,
+                  .getTimeUs = hal_getTimeUs};
+                  
+
+static sh2_SensorValue_t *_sensor_value = NULL;
+static bool _reset_occurred = false;
+
+static void hal_callback(void *cookie, sh2_AsyncEvent_t *pEvent) {
+  if (pEvent->eventId == SH2_RESET) {
+    _reset_occurred = true;
+  }
+}
+
+static void sensorHandler(void *cookie, sh2_SensorEvent_t *event) {
+  int rc;
+
+  
+  rc = sh2_decodeSensorEvent(_sensor_value, event);
+  if (rc != SH2_OK) {
+    printk("BNO08x - Error decoding sensor event\n");
+    _sensor_value->timestamp = 0;
+    return;
+  }
+}
+
+// Note: There is a function called BNO08x::begin from the SparkFun library, but it really just performs some setup. This init() function is actually where things happen. 
+
+bool bno08x_init(sh2_ProductIds_t *prodIds) {
+  int status;
+
+  status = sh2_open(&_HAL, hal_callback, NULL);
+  if (status != SH2_OK) {
+    return false;
+  }
+
+  if (prodIds != NULL) {
+    memset(prodIds, 0, sizeof(sh2_ProductIds_t));
+    status = sh2_getProdIds(prodIds);
+    if (status != SH2_OK) {
+      return false;
+    }
+  }
+  sh2_setSensorCallback(sensorHandler, NULL);
+
+  return true;
+}
+
+bool bno08x_enableReport(sh2_SensorId_t sensorId, uint32_t interval_us) {
+  static sh2_SensorConfig_t config;
+
+  // These sensor options are disabled or not used in most cases
+  config.changeSensitivityEnabled = false;
+  config.wakeupEnabled = false;
+  config.changeSensitivityRelative = false;
+  config.alwaysOnEnabled = false;
+  config.changeSensitivity = 0;
+  config.batchInterval_us = 0;
+  config.sensorSpecific = 0;
+
+  config.reportInterval_us = interval_us;
+  int status = sh2_setSensorConfig(sensorId, &config);
+
+  if (status != SH2_OK) {
+    return false;
+  }
+
+  return true;
+}
+
+bool bno08x_wasReset(void) {
+  bool x = _reset_occurred;
+  _reset_occurred = false;
+
+  return x;
+}
+
+bool bno08x_getSensorEvent(sh2_SensorValue_t *value) {
+  _sensor_value = value;
+
+  value->timestamp = 0;
+
+  sh2_service();
+
+  if (value->timestamp == 0 && value->sensorId != SH2_GYRO_INTEGRATED_RV) {
+    // no new events
+    return false;
+  }
+
+  return true;
+}
+
+
+/*
+*
+*
+* END OF IMU
+*
+*
+*/
+
+void addIpAddress(otInstance *instance)
+{
+    static otNetifAddress unicastAddr;
+
+    // Fill in the IPv6 address
+    otIp6AddressFromString("fd43:5ece:69da:1::1235", &unicastAddr.mAddress);
+
+    // Configure the address parameters
+    unicastAddr.mPrefixLength = 64; // Common default
+    unicastAddr.mPreferred = true;
+    unicastAddr.mValid = true;
+
+    // Add the address to the interface
+    otIp6AddUnicastAddress(instance, &unicastAddr);
+}
+/* This is a callback that will get called when things happen in OT (this is our goal)
+ *  I am replacing all of the LED and button stuff with print statements */
+void handleNetifStateChanged(uint32_t aFlags, void *aContext)
+{
+   if ((aFlags & OT_CHANGED_THREAD_ROLE) != 0)
+   {
+       otDeviceRole changedRole = otThreadGetDeviceRole(aContext);
+
+       switch (changedRole)
+       {
+       case OT_DEVICE_ROLE_LEADER:
+           //otSysLedSet(1, true);
+           //otSysLedSet(2, false);
+           //otSysLedSet(3, false);
+           printk("OT_DEVICE_ROLE_LEADER\n");
+           break;
+
+       case OT_DEVICE_ROLE_ROUTER:
+           //otSysLedSet(1, false);
+           //otSysLedSet(2, true);
+           //otSysLedSet(3, false);
+           printk("OT_DEVICE_ROLE_ROUTER\n");
+           break;
+
+       case OT_DEVICE_ROLE_CHILD:
+           //otSysLedSet(1, false);
+           //otSysLedSet(2, false);
+           //otSysLedSet(3, true);
+           printk("etc\n");
+           break;
+
+       case OT_DEVICE_ROLE_DETACHED:
+       case OT_DEVICE_ROLE_DISABLED:
+           /* Clear LED4 if Thread is not enabled. */
+           //otSysLedSet(4, false);
+           printk("etc. etc. \n");
+           break;
+        }
+    }
+}
+
+
+
+// This is the message we will send, and the place we will send it
+<<<<<<< HEAD
+#define UDP_PORT 12345 // changed from 1234
+//static const char UDP_DEST_ADDR[] = "2002:8fd7:b866:0:18cf:508f:3f53:bb3e";
+//static const char UDP_DEST_ADDR[] = "2002:8fd7:b866:0:5de5:f1f4:5727:9139";
+static const char UDP_DEST_ADDR[] = "2002:8fd7:b866:0:80a9:7bca:6fd1:788c"; // computer 
+=======
+#define UDP_PORT 61616 // changed from 1234
+static const char UDP_DEST_ADDR[] = "2002:8fd7:b866:0:18cf:508f:3f53:bb3e"; // iPhone
+//static const char UDP_DEST_ADDR[] = "2002:8fd7:b866:0:5de5:f1f4:5727:9139";
+//static const char UDP_DEST_ADDR[] = "2002:8fd7:b866:0:80a9:7bca:6fd1:788c"; // computer 
+//static const char UDP_DEST_ADDR[] = "2002:8fd7:b866:0:2ecf:67ff:fe21:dc75";
+//static const char UDP_DEST_ADDR[] = "ff02::1"; 
+
+>>>>>>> fe3ae5a (dynamic sending algorithm)
+
+static const char UDP_PAYLOAD[]   = "Hello OpenThread World!";
+
+// This variable gets written to as part of the UDP setup process below
+static otUdpSocket sUdpSocket;
+
+/**
+ * Function to handle UDP datagrams received on the listening socket
+ */
+void handleUdpReceive(void *aContext, otMessage *aMessage,
+                      const otMessageInfo *aMessageInfo)
+{
+    OT_UNUSED_VARIABLE(aContext);
+    OT_UNUSED_VARIABLE(aMessage);
+    OT_UNUSED_VARIABLE(aMessageInfo);
+    printk("UDP received\n");
+    //otSysLedToggle(4);
+    gpio_pin_set_dt(&motor_dir1, 0); // Toggle motor enable (on/off)
+       //k_msleep(1000);
+        // Reset the timer (starts/restarts 1-second countdown)
+   k_timer_start(&led_timer, K_SECONDS(1), K_NO_WAIT);
+
+}
+
+
+/**
+ * Initialize UDP socket
+ */
+void initUdp(otInstance *aInstance)
+{
+    otSockAddr  listenSockAddr;
+
+    memset(&sUdpSocket, 0, sizeof(sUdpSocket));
+    memset(&listenSockAddr, 0, sizeof(listenSockAddr));
+
+    listenSockAddr.mPort    = UDP_PORT;
+
+    otUdpOpen(aInstance, &sUdpSocket, handleUdpReceive, aInstance);
+    otUdpBind(aInstance, &sUdpSocket, &listenSockAddr, OT_NETIF_THREAD);
+    //addIpAddress(aInstance);
+    
+}                                          
+
+void sendUdp(otInstance *aInstance, float real, float i, float j, float k)
+{
+    otError       error = OT_ERROR_NONE;
+    otMessage *   message;
+    otMessageInfo messageInfo;
+    otIp6Address  destinationAddr;
+
+    memset(&messageInfo, 0, sizeof(messageInfo));
+
+    otIp6AddressFromString(UDP_DEST_ADDR, &destinationAddr);
+    messageInfo.mPeerAddr = destinationAddr;
+    messageInfo.mPeerPort = UDP_PORT;
+
+    message = otUdpNewMessage(aInstance, NULL);
+    if (message == NULL)
+    {
+        printk("Failed to allocate UDP message\n");
+        return;
+    }
+
+    // Append raw float data
+    //float values[4] = {real, i, j, k};
+    int16_t values[4];
+    values[0] = (int16_t)(real * 32767.0f);
+    values[1] = (int16_t)(i * 32767.0f);
+    values[2] = (int16_t)(j * 32767.0f);
+    values[3] = (int16_t)(k * 32767.0f);
+    /*here
+    uint64_t timestamp = k_uptime_get();
+    uint8_t payload[8 + sizeof(values)];
+	
+	memcpy(payload, &timestamp, sizeof(timestamp));
+	memcpy(payload + sizeof(timestamp), values, sizeof(values));
+    error = otMessageAppend(message, payload, sizeof(values));
+	*/
+    error = otMessageAppend(message, values, sizeof(values));
+    if (error != OT_ERROR_NONE)
+    {
+        printk("Failed to append float data to message: %d\n", error);
+        otMessageFree(message);
+        return;
+    }
+
+    error = otUdpSend(aInstance, &sUdpSocket, message, &messageInfo);
+    if (error != OT_ERROR_NONE)
+    {
+        printk("Failed to send UDP message: %d\n", error);
+        otMessageFree(message);
+    }
+    /*printk("message before %0.5f, %0.5f, %0.5f, %0.5f\n", real, i, j, k);
+    printk("message should've been sent %d, %d, %d, %d\n",
+    	values[0], values[1], values[2], values[3]);
+    	*/
+    printk("dequantized %0.5f, %0.5f, %0.5f, %0.5f\n",
+    	values[0] / 32767.0f, values[1] / 32767.0f, values[2] / 32767.0f, values[3] / 32767.0f);
+	
+}
+
+/**
+ * Override default network settings, such as panid, so the devices can join a
+ network
+
+ These details come from the tutorial, and I am not sure what channel, Pan ID is
+ */
+void setNetworkConfiguration(otInstance *aInstance)
+{
+    static char          aNetworkName[] = "OpenThread-2b5a";
+    otOperationalDataset aDataset;
+
+    memset(&aDataset, 0, sizeof(otOperationalDataset));
+
+    /*
+     * Fields that can be configured in otOperationDataset to override defaults:
+     *     Network Name, Mesh Local Prefix, Extended PAN ID, PAN ID, Delay Timer,
+     *     Channel, Channel Mask Page 0, Network Key, PSKc, Security Policy
+     */
+    aDataset.mActiveTimestamp.mSeconds             = 1;
+    aDataset.mActiveTimestamp.mTicks               = 0;
+    aDataset.mActiveTimestamp.mAuthoritative       = false;
+    aDataset.mComponents.mIsActiveTimestampPresent = true;
+
+    /* Set Channel to 15 */
+    aDataset.mChannel                      = 11;
+    aDataset.mComponents.mIsChannelPresent = true;
+
+    /* Set Pan ID to 2222 */
+    aDataset.mPanId                      = (otPanId)0x2b5a;
+    aDataset.mComponents.mIsPanIdPresent = true;
+
+    /* Set Extended Pan ID to C0DE1AB5C0DE1AB5 */  // 246c966896c71db9
+    uint8_t extPanId[OT_EXT_PAN_ID_SIZE] = {0x24, 0x6c, 0x96, 0x68, 0x96, 0xc7, 0x1d, 0xb9};
+    memcpy(aDataset.mExtendedPanId.m8, extPanId, sizeof(aDataset.mExtendedPanId));
+    aDataset.mComponents.mIsExtendedPanIdPresent = true;
+
+    /* Set network key to 1234C0DE1AB51234C0DE1AB51234C0DE */
+uint8_t key[OT_NETWORK_KEY_SIZE] = {
+    0xb3, 0xe8, 0x2a, 0x1e,
+    0x82, 0x73, 0xe0, 0xf2,
+    0xd9, 0x6c, 0xa5, 0xb2,
+    0xe4, 0xe2, 0x25, 0xa8
+};
+
+    memcpy(aDataset.mNetworkKey.m8, key, sizeof(aDataset.mNetworkKey));
+    aDataset.mComponents.mIsNetworkKeyPresent = true;
+
+    /* Set Network Name to Neuromachines */
+    size_t length = strlen(aNetworkName);
+    assert(length <= OT_NETWORK_NAME_MAX_SIZE); // Let's learn how to handle errors later
+    memcpy(aDataset.mNetworkName.m8, aNetworkName, length);
+    aDataset.mComponents.mIsNetworkNamePresent = true;
+
+	otIp6Address meshLocalPrefix;
+	otIp6AddressFromString("fd58:b20:91f2:d94a::", &meshLocalPrefix);
+	memcpy(&aDataset.mMeshLocalPrefix.m8, meshLocalPrefix.mFields.m8, OT_MESH_LOCAL_PREFIX_SIZE);
+	aDataset.mComponents.mIsMeshLocalPrefixPresent = true;
+    
+   otError error = otDatasetSetActive(aInstance, &aDataset);
+    if (error != OT_ERROR_NONE)
+    {
+        //printk("Failed to set active dataset: %d\n", error);
+    }
+    else
+    {
+        //printk("Active dataset applied successfully.\n");
+    }
+    //otDatasetSetActive(aInstance, &aDataset);
+    
+}
+
+float prev_r, prev_i, prev_j, prev_k;
+float onebefore_r, onebefore_i, onebefore_j, onebefore_k;
+uint32_t current_interval = 1000;
+#define THRESHOLD 0.1f
+#define SLOW_REPORT_RATE 1000
+#define FAST_REPORT_RATE 40
+int zero_count = 0;
+
+float deltaQuat(float r1, float i1, float j1, float k1,
+				float r2, float i2, float j2, float k2)
+{
+	float dot = r1*r2 + i1*i2 + j1*j2 + k1*k2;
+	// clamp
+	if (dot > 1.0f) dot = 1.0f;
+	if (dot < -1.0f) dot = -1.0f;
+	return 2.0f * acosf(fabsf(dot));
+}			
+
+static otInstance *instance; // Let's take this outside of main so we can access it across the file
+
+
+int main()
+{
+/* IMU stuff BEGIN*/
+		int ret;
+    k_timer_init(&led_timer, led_timer_handler, NULL);
+    // Check if GPIO devices are ready
+    if (!gpio_is_ready_dt(&motor_enable)) {
+        printf("Error: Motor enable pin not ready\n");
+        return -1;
+    }
+    if (!gpio_is_ready_dt(&motor_mode)) {
+        printf("Error: Motor mode pin not ready\n");
+        return -1;
+    }
+    if (!gpio_is_ready_dt(&motor_dir0)) {
+        printf("Error: Motor direction pin 0 not ready\n");
+        return -1;
+    }
+    if (!gpio_is_ready_dt(&motor_dir1)) {
+        printf("Error: Motor direction pin 1 not ready\n");
+        return -1;
+    }
+
+    // Configure GPIO pins as outputs
+    ret = gpio_pin_configure_dt(&motor_enable, GPIO_OUTPUT_ACTIVE); // Initially off
+    if (ret < 0) {
+        printf("Error configuring motor enable pin\n");
+        return -1;
+    }
+    ret = gpio_pin_configure_dt(&motor_dir0, GPIO_OUTPUT_ACTIVE); // Initially forward
+    if (ret < 0) {
+        printf("Error configuring motor direction pin 0\n");
+        return -1;
+    }
+    ret = gpio_pin_configure_dt(&motor_dir1, GPIO_OUTPUT_ACTIVE); // Reverse off
+    if (ret < 0) {
+        printf("Error configuring motor direction pin 1\n");
+        return -1;
+    }
+    ret = gpio_pin_configure_dt(&motor_mode, GPIO_OUTPUT_INACTIVE); // Active first
+    /*PFM/PWM mode selection. Set LOW for power save mode, 
+    set HIGH for forced PWM mode. It must not be
+	left floating.*/
+    if (ret < 0) {
+        printf("Error configuring motor direction pin 1\n");
+        return -1;
+    }
+ 	if (!gpio_is_ready_dt(&clksel0)) {
+		return -1;
+	}
+    ret = gpio_pin_configure_dt(&clksel0, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) {
+        printk("Failed to configure clksel0\n");
+        return -1;
+    }
+ 	if (!gpio_is_ready_dt(&cs)) {
+		return -1;
+	}
+    ret = gpio_pin_configure_dt(&cs, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) {
+        printk("Failed to configure cs\n");
+        return -1;
+    }
+    
+ 	if (!gpio_is_ready_dt(&intn)) {
+		return -1;
+	}
+	
+    ret = gpio_pin_configure_dt(&intn, GPIO_INPUT);
+    if (ret < 0) {
+        printk("Failed to configure INTN\n");
+        return -1;
+}
+	sh2_ProductIds_t prodIds;
+    printk("here1.5\n");
+    if (bno08x_init(&prodIds)) {
+        printk("BNO08x_init function returns true\n");
+    }
+    
+    // Enable Rotation Vector Report
+    printk("here2\n");
+<<<<<<< HEAD
+    if (bno08x_enableReport(SH2_ARVR_STABILIZED_RV, 40*1000)) { // THIS IS THE GOOD ONE //20 worked well
+=======
+    if (bno08x_enableReport(SH2_ARVR_STABILIZED_RV , 25*1000)) { // THIS IS THE GOOD ONE //20 worked well
+>>>>>>> fe3ae5a (dynamic sending algorithm)
+        printk("Enabled rotation vector report\n");
+    }
+ 
+    printk("here2.5\n");
+    // Retrieve Sensor Event
+    sh2_SensorValue_t sensorValue;
+    printk("here3\n");
+    
+/* IMU END */
+    instance = otInstanceInitSingle();
+
+    // For reacting to role changes
+    otSetStateChangedCallback(instance, handleNetifStateChanged, instance); // Registering callback
+
+    // For setting up the thread network
+    setNetworkConfiguration(instance);
+    otIp6SetEnabled(instance, true);
+    otThreadSetEnabled(instance, true);
+
+    // For UDP
+    initUdp(instance);
+	 while (!bno08x_getSensorEvent(&sensorValue)) {
+		    k_sleep(K_MSEC(10)); // Give sensor time to report
+		}
+    	prev_r = sensorValue.un.arvrStabilizedRV.real;
+    	prev_i = sensorValue.un.arvrStabilizedRV.i;
+    	prev_j = sensorValue.un.arvrStabilizedRV.j;
+    	prev_k = sensorValue.un.arvrStabilizedRV.k;
+    	sendUdp(instance, prev_r, prev_i, prev_j, prev_k);
+    	printk("initialization complete\n");
+
+    while (1) {
+    otTaskletsProcess(instance);
+    k_sleep(K_MSEC(1)); // Give time for stack to run
+        if (bno08x_getSensorEvent(&sensorValue)) {
+        	float r = sensorValue.un.arvrStabilizedRV.real;
+        	float i = sensorValue.un.arvrStabilizedRV.i;
+        	float j = sensorValue.un.arvrStabilizedRV.j;
+        	float k = sensorValue.un.arvrStabilizedRV.k;
+        	// angular difference
+    		float delta = deltaQuat(r, i, j, k, prev_r, prev_i, prev_j, prev_k);
+        	// printk("not sending -- difference: %0.5f\n", delta);
+			if (delta > THRESHOLD) { 
+				printk("present delta: %0.5f\n", delta);
+				printk("sent delta: %0.5f\n", deltaQuat(onebefore_r, onebefore_i, onebefore_j, onebefore_k, prev_r, prev_i, prev_j, prev_k));
+				sendUdp(instance, onebefore_r, onebefore_i, onebefore_j, onebefore_k);
+				prev_r = r;
+				prev_i = i;
+				prev_j = j;
+				prev_k = k;
+				// sendUdp of reading right before the current r, i, j, k
+				// update prev's so we reset the threshold
+			}
+			onebefore_r = r;
+			onebefore_i = i;
+			onebefore_j = j;
+			onebefore_k = k;
+
+			
+
+        }
+}
+
+    otInstanceFinalize(instance); // This will never happen
+
+    return 0;
+
+}
+

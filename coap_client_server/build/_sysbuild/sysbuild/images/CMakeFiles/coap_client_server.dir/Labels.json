@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/CMakeFiles/coap_client_server"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/CMakeFiles/coap_client_server.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/CMakeFiles/coap_client_server-complete.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-build.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-configure.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-download.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-install.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-mkdir.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-patch.rule"
+		},
+		{
+			"file" : "/home/felipelsm/Projects/Flavin-Neuromachines/coap_firmware/coap_client_server/build/_sysbuild/sysbuild/images/coap_client_server-prefix/src/coap_client_server-stamp/coap_client_server-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"coap_client_server"
+		],
+		"name" : "coap_client_server"
+	}
+}
